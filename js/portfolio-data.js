@@ -75,10 +75,10 @@ window.portfolioData = [
         title: "뿡! 날아라 도마뱀",
         description: "뿡! 날아라 도마뱀 · 어린이 동요",
         overview: "도마뱀 캐릭터의 움직임을 노래에 맞춰 구성한 어린이 동요 영상입니다.",
-        role: ["캐릭터와 장면 기획", "AI 영상 컷 생성", "음원에 맞춘 컷 편집"],
-        skills: ["Higgsfield", "AI 이미지·영상 생성", "음악 싱크 편집"],
+        role: ["Suno로 동요 음원 직접 제작", "캐릭터와 장면 기획", "AI 영상 컷 생성 및 편집"],
+        skills: ["Suno", "Higgsfield", "AI 이미지·영상 생성", "음악 싱크 편집"],
         features: ["동요의 흐름에 맞춰 이어지는 캐릭터 장면"],
-        process: "장면에 필요한 캐릭터 이미지를 만든 뒤 영상 컷으로 움직임을 더하고, 노래 흐름에 맞춰 컷 순서와 길이를 조정했습니다.",
+        process: "Suno로 직접 만든 동요에 맞춰 캐릭터 이미지에 움직임을 더하고, 곡의 흐름에 맞춰 컷 순서와 길이를 조정했습니다.",
         thumbnail: "./img/ai-video/flying-lizard.jpg",
         video: "./video/ai-video/flying-lizard.mp4"
     },
