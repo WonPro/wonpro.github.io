@@ -959,6 +959,21 @@
 
         document.getElementById("modalTitle").textContent = item.title;
         const details = document.getElementById("projectDetails");
+        const projectVideo = document.getElementById("projectVideo");
+        projectVideo.replaceChildren();
+        projectVideo.hidden = !item.video;
+        projectVideo.classList.toggle("projectVideo--portrait", item.videoOrientation === "portrait");
+        if (item.video) {
+            const video = document.createElement("video");
+            video.src = item.video;
+            video.poster = item.thumbnail;
+            video.controls = true;
+            video.preload = "none";
+            video.playsInline = true;
+            video.tabIndex = 0;
+            video.setAttribute("aria-label", item.title);
+            projectVideo.append(video);
+        }
         details.replaceChildren();
         function section(title, value) {
             const block = document.createElement("section");
@@ -981,6 +996,14 @@
         if (!["detail", "etc"].includes(item.category) && item.process !== null) {
             section("구현 과정 / 문제 해결", item.process || "구현 과정 및 문제 해결 경험은 추가 자료 확인 후 보완할 예정입니다.");
         }
+        if (item.watchUrl) {
+            const link = document.createElement("a");
+            link.href = item.watchUrl;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = "YouTube에서 전체 영상 보기 ↗ (새 창)";
+            details.append(link);
+        }
         if (item.url) {
             const link = document.createElement("a");
             link.href = item.url; link.target = "_blank"; link.rel = "noopener noreferrer";
@@ -988,7 +1011,7 @@
             details.append(link);
             section("링크 안내", "기존 포트폴리오에 기재된 주소입니다. 현재 운영 화면은 작업 당시 결과와 다를 수 있습니다.");
         }
-        popupImage.hidden = !item.image && !item.thumbnail;
+        popupImage.hidden = !!item.video || (!item.image && !item.thumbnail);
         if (!popupImage.hidden) {
             popupImage.src = item.image || item.thumbnail;
             popupImage.alt = item.alt || `${item.title} 화면`;
@@ -1032,6 +1055,10 @@
         modal.classList.remove("active");
         modal.setAttribute("aria-hidden", "true");
         document.body.classList.remove("modal-open");
+        const projectVideo = document.getElementById("projectVideo");
+        projectVideo.querySelector("video")?.pause();
+        projectVideo.replaceChildren();
+        projectVideo.hidden = true;
 
         if (popupImage) {
             popupImage.removeAttribute("src");

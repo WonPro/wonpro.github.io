@@ -14,7 +14,74 @@
  - image : 이미지 확대 모달
  - link  : 외부 웹사이트 이동
  */
+// AI 영상 제작 작품은 카테고리와 전체 작업에서 함께 보여줍니다.
 window.portfolioData = [
+    {
+        id: "ai-lion-excavator",
+        category: "ai-video",
+        title: "두비두 · 사자 vs 굴착기",
+        description: "두비두 · 사자 vs 굴착기",
+        overview: "사자와 굴착기의 대결을 담은 어린이용 AI 애니메이션입니다.",
+        role: ["대결 구도와 장면 기획", "생성한 영상 컷을 선별하고 편집"],
+        skills: ["AI 이미지 생성", "AI 영상 생성", "영상 편집"],
+        features: ["사자와 굴착기가 마주하는 장면을 중심으로 펼쳐지는 이야기"],
+        process: "장면별로 필요한 동작과 구도를 정하고, 생성한 컷을 이어 대결의 흐름을 구성했습니다.",
+        thumbnail: "./img/ai-video/lion-excavator.jpg",
+        video: "./video/ai-video/lion-excavator.mp4"
+    },
+    {
+        id: "ai-library-unknown-wife",
+        category: "ai-video",
+        title: "서재의 시간 · 죽은 남편의 사진에, 모르는 아내가 있었다",
+        description: "서재의 시간 · 죽은 남편의 사진에, 모르는 아내가 있었다",
+        overview: "오래된 사진에서 낯선 여자의 흔적을 발견한 클라라의 이야기를 담은 수면용 추리 오디오북입니다.",
+        role: ["이야기 기획과 낭독 원고 구성", "AI 낭독과 장면 이미지 제작", "자막과 영상 편집"],
+        skills: ["ElevenLabs", "AI 이미지 생성", "오디오·영상 편집"],
+        features: ["약 61분 분량의 오디오북", "2026년 11월 27일 유튜브 채널 공개 기준 최다 조회 영상 · 약 2만 회"],
+        process: "사진, 숄, 봉투 같은 단서가 차례로 드러나도록 원고를 구성하고, 낭독 흐름에 맞춰 장면과 자막을 배치했습니다.",
+        thumbnail: "./img/ai-video/library-unknown-wife.jpg",
+        watchUrl: "https://www.youtube.com/watch?v=6e4ondwiGbI"
+    },
+    {
+        id: "ai-sesangmansa-nurse",
+        category: "ai-video",
+        title: "세상만사 쇼츠 · 남자간호사",
+        description: "세상만사 쇼츠 · 남자간호사",
+        overview: "사연을 웹툰 이미지와 음성으로 풀어낸 세로형 쇼츠입니다.",
+        role: ["원문을 바탕으로 대본 구성", "AI 음성·웹툰 이미지 제작", "컷과 자막 편집"],
+        skills: ["ElevenLabs", "AI 이미지 생성", "세로 영상 편집"],
+        features: ["의상과 인물 특징을 유지한 웹툰 장면", "음성에 맞춰 전환되는 자막"],
+        process: "장면별로 인물의 외형을 반복해서 지정하고, 내레이션 타이밍에 맞춰 컷과 자막 길이를 조정했습니다.",
+        thumbnail: "./img/ai-video/sesangmansa-nurse.jpg",
+        videoOrientation: "portrait",
+        video: "./video/ai-video/sesangmansa-nurse.mp4"
+    },
+    {
+        id: "ai-potato-morning",
+        category: "ai-video",
+        title: "포테토의 아침",
+        description: "포테토의 아침",
+        overview: "감자 캐릭터 포테토의 아침을 담은 클레이 스톱모션풍 AI 애니메이션입니다.",
+        role: ["포테토 캐릭터와 표정 기획", "장면 생성 및 영상 편집"],
+        skills: ["캐릭터 시트", "AI 이미지 생성", "AI 영상 생성"],
+        features: ["캐릭터 시트와 표정 자료를 활용한 클레이풍 캐릭터 애니메이션"],
+        process: "캐릭터 시트에서 정한 외형과 표정을 바탕으로 장면을 만들고, 아침의 흐름에 맞춰 컷을 이어 붙였습니다.",
+        thumbnail: "./img/ai-video/potato-morning.jpg",
+        video: "./video/ai-video/potato-morning.mp4"
+    },
+    {
+        id: "ai-flying-lizard",
+        category: "ai-video",
+        title: "뿡! 날아라 도마뱀",
+        description: "뿡! 날아라 도마뱀 · 어린이 동요",
+        overview: "도마뱀 캐릭터의 움직임을 노래에 맞춰 구성한 어린이 동요 영상입니다.",
+        role: ["캐릭터와 장면 기획", "AI 영상 컷 생성", "음원에 맞춘 컷 편집"],
+        skills: ["Higgsfield", "AI 이미지·영상 생성", "음악 싱크 편집"],
+        features: ["동요의 흐름에 맞춰 이어지는 캐릭터 장면"],
+        process: "장면에 필요한 캐릭터 이미지를 만든 뒤 영상 컷으로 움직임을 더하고, 노래 흐름에 맞춰 컷 순서와 길이를 조정했습니다.",
+        thumbnail: "./img/ai-video/flying-lizard.jpg",
+        video: "./video/ai-video/flying-lizard.mp4"
+    },
     {
         id: 1,
         category: "homepage",

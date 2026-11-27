@@ -2592,6 +2592,10 @@ main,
 .projectDetails h3 { font-size: 1.8rem; color: #175238; margin-bottom: .8rem; }
 .projectDetails ul, .experienceSummary ul { padding-left: 2rem; list-style: disc; }
 .projectDetails a { display: inline-block; margin-top: 2rem; padding: .8rem 1.4rem; border: 2px solid #175238; color: #175238; text-decoration: underline; }
+.projectVideo { max-width: 76rem; margin: 0 auto 1rem; }
+.projectVideo video { display: block; width: 100%; max-height: 60vh; background: #171717; border-radius: .6rem; }
+.projectVideo--portrait { max-width: min(100%, 33.75vh); }
+.tabs .tab[data-category="ai-video"] { font-family: var(--font-body), sans-serif; font-weight: 700; }
 .imgPopUpWindow .modalHeading h2 { font-size: clamp(1.8rem, 2.6vw, 3rem); line-height: 1.35; letter-spacing: -.03em; word-break: keep-all; }
 .imgPopUpWindow .imgWrap { overflow-y: auto; overscroll-behavior: contain; }
 .imgPopUpWindow #popupImg[hidden] { display: none; }
