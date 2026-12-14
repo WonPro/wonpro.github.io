@@ -616,6 +616,29 @@ window.portfolioData = [
     },
 
     {
+        id: 48,
+        category: "uiux",
+        type: "image",
+        title: "원시라이브(WONSI LIVE) 라이브 커머스 UI/UX 목업",
+        cardTitle: "원시라이브 · 라이브 커머스 목업",
+        skills: ["웹 UI 디자인", "구매 흐름 설계"],
+        overview: "제주 감귤을 소개하는 방송을 보면서 채팅에 참여하고 상품을 고를 수 있도록 설계한 라이브 커머스 웹 시안입니다.",
+        role: ["라이브 시청과 상품 구매 흐름 설계", "방송 화면, 상품 목록, 체험단 후기 UI 디자인"],
+        features: [
+            "진행자와 상품이 잘 보이도록 화면 중앙을 비우고, 왼쪽에 채팅을, 오른쪽에 구매 패널을 배치했습니다.",
+            "옵션과 수량을 선택한 뒤 바로 구매할 수 있도록 구매 버튼을 밝은 연두색으로 강조하고, 장바구니 버튼은 윤곽선으로 구분했습니다.",
+            "방송 아래에는 할인율과 가격을 비교할 수 있는 상품 카드를 나란히 놓고, 사진과 별점이 담긴 체험단 후기를 이어서 배치했습니다."
+        ],
+        thumbnail: "./img/uiux/wonsi-live.webp",
+        image: "./img/uiux/wonsi-live.webp",
+        alt: "태블릿에 띄운 원시라이브 디자인 목업. 제주 감귤 방송 양옆에 채팅과 구매 패널이 보입니다.",
+        screenshots: [{
+            src: "./img/uiux/wonsi-live-original.jpg",
+            alt: "라이브 방송, 방송 상품 목록, 체험단 사진 후기를 담은 원시라이브 전체 웹 시안"
+        }]
+    },
+
+    {
         id: 28,
         category: "uiux",
         type: "image",
@@ -1045,7 +1068,7 @@ window.portfolioData.splice(1, 0, {
 // Compressed previews are for the gallery only. Keep original images for project details.
 const previewIds = new Set([3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17,
     19, 20, 21, 22, 23, 24, 25, 26, 27, 30, 32, 33, 34, 35, 36, 37, 38, 39, 40,
-    41, 42, 43, 45, "ai-library-unknown-wife", "ai-sesangmansa-nurse"]);
+    41, 42, 43, 45, 48, "ai-library-unknown-wife", "ai-sesangmansa-nurse"]);
 for (const item of window.portfolioData) {
     if (previewIds.has(item.id)) item.preview = "./img/thumbs/" + item.id + ".webp";
 }
