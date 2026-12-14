@@ -67,11 +67,8 @@ img, video { display: block; max-width: 100%; height: auto; }
 .topBar { display: flex; align-items: center; height: var(--header); gap: clamp(22px, 3vw, 50px); border-bottom: 1px solid #f7f8ed35; }
 .logoLink { margin-right: auto; font: 400 clamp(34px, 3.2vw, 52px)/1 var(--font-display); letter-spacing: -.075em; }
 .logoLink span { color: var(--lime); }
-.link { display: flex; align-items: center; gap: 10px; min-height: 44px; font: 400 19px/1 var(--font-display); }
-.link:last-child { padding: 0 20px; border: 1px solid #f7f8edb0; border-radius: 50px; }
-.link:last-child .arrow { color: var(--lime); }
+.link { display: flex; align-items: center; min-height: 44px; font: 400 19px/1 var(--font-display); }
 .link:hover, .logoLink:hover { color: var(--lime); }
-.link:hover { border-color: currentColor; }
 .mainVisual { overflow: clip; }
 .titleWrap {
     min-height: min(960px, 100svh - var(--header) - var(--band));
@@ -343,7 +340,6 @@ body.modal-open { overflow: hidden; }
     .topBar { gap: 20px; }
     .logoLink { font-size: 34px; }
     .link { font-size: 17px; }
-    .link:last-child { padding-inline: 14px; min-height: 38px; gap: 6px; }
     .titleWrap {
         grid-template-areas: "role" "title" "film" "intro" "cta";
         grid-template-columns: 100%; text-align: center; justify-items: center;
