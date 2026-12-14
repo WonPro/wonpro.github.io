@@ -1049,26 +1049,34 @@ window.portfolioData.splice(1, 0, {
     cardSkills: ['Vue 3', 'Chart.js', 'Tailwind CSS'],
     category: 'frontend',
     categories: ['frontend', 'uiux'],
-    title: '모두의 발주 UI 디자인 및 프론트엔드 구현',
-    description: '모두의 발주 UI 디자인 및 프론트엔드 구현',
-    overview: '매장 운영자가 상품을 발주하고 배송 현황, 포인트 잔액과 거래 내역을 확인하는 웹서비스입니다.',
-    role: ['UI 디자인과 프론트엔드 구현 전반 직접 수행', '반응형 화면과 사용자 입력·페이지 이동 구성'],
+    title: '모두의 발주 · 매장 발주 관리 대시보드',
+    description: '매장 발주 관리 서비스 UI 리디자인과 프론트엔드 구현',
+    overview: '매장 운영자가 자주 쓰는 소모품을 주문하고, 발주 금액과 배송 상태를 확인하는 반응형 웹서비스입니다.',
+    role: ['대시보드와 발주 신청 화면 리디자인', 'Vue 기반 화면 구현과 반응형 내비게이션 설계'],
     skills: ['Vue 3', 'Vue Router 4', 'Tailwind CSS', 'Vite', 'Chart.js', 'vue-chartjs', 'v-calendar'],
-    features: ['로그인·회원가입·가입 대기 화면', '잔액·발주 현황·최근 내역을 표시하는 대시보드', 'Chart.js 기반 월별 발주 금액 차트와 달력', '품목 선택, 수량 입력, 배송지 선택·추가와 발주 확인 모달', '수량·배송지·포인트 잔액 검증과 발주 완료 화면', '월·품목·배송 상태별 발주 내역 필터', '포인트 충전·출금 UI와 거래 내역 필터', '프로필·배송지 관리 화면', 'Vue composable 기반 사용자·품목·주문·지갑·거래 상태 관리', '거래 내역의 localStorage 저장·불러오기'],
-    process: '테스트 데이터로 발주 흐름을 구성하고 품목 가격과 수량에 따라 금액을 자동으로 계산하도록 구현했습니다. 수량·배송지·잔액을 확인한 뒤 발주 확인창과 완료 화면으로 연결했습니다. 월별 주문 금액은 차트로 보여주고, 거래 내역은 브라우저에 저장하도록 구성했습니다.',
-    verification: '제공된 소스를 빌드해 테스트 계정으로 대시보드와 발주 입력 모달을 실제로 확인했습니다. 원본의 로그인·주문·지갑은 테스트 데이터와 로컬 상태 기반이며, 실제 서버 인증·주문 접수·결제·충전·출금 연동 완료를 의미하지 않습니다. 발주 완료 화면 이동과 발주 내역의 서버 저장은 구분합니다.',
-    thumbnail: './img/frontend/mobal-dashboard.jpg',
-    image: './img/frontend/mobal-dashboard.jpg',
-    imageCaption: '제공된 모두의 발주 소스를 빌드해 로컬 브라우저에서 캡처한 대시보드입니다. 금액·주문·거래 정보는 원본 테스트 데이터입니다.',
-    alt: '모두의 발주 대시보드의 지갑 잔액, 발주 현황, 달력과 월별 발주 추이 차트',
-    screenshots: [{src: './img/frontend/mobal-order.jpg', alt: '모두의 발주 품목 수량, 배송지 선택, 총액과 포인트 잔액을 확인하는 발주 입력 모달', caption: '실제 로컬 실행 화면: 발주 입력 모달. 테스트 데이터 기반 화면입니다.'}],
+    features: [
+        '보유 포인트, 이번 달 발주 금액, 오늘 접수한 건수를 첫 화면에 배치했습니다.',
+        '최근 6개월과 12개월의 발주 추이를 비교하고, 달력에서 날짜를 선택해 해당일의 발주 내역을 볼 수 있습니다.',
+        '빠른 발주에서 품목을 고르면 수량과 배송지를 입력하는 창이 열립니다. 수량을 바꿀 때마다 총액을 계산하고 잔액이 부족하면 안내합니다.',
+        '모바일에서는 주요 메뉴 5개를 화면 하단에 고정하고, 발주 내역은 품목과 금액, 배송 상태 중심으로 보여줍니다.'
+    ],
+    process: '화면을 옮길 때마다 예시 주문이 달라져 차트와 발주 내역의 금액이 일치하지 않았습니다. 두 화면이 같은 주문 데이터를 참조하도록 바꿔 테스트 발주를 확정하면 잔액과 발주 내역, 월별 합계가 함께 갱신됩니다.',
+    verification: '브라우저에서 예시 데이터로 동작하는 데모입니다. 실제 주문과 결제는 진행되지 않습니다.',
+    thumbnail: './img/frontend/mobal-dashboard.jpg?v=2',
+    image: './img/frontend/mobal-dashboard.jpg?v=2',
+    imageCaption: '예시 주문 데이터로 실행한 모두의 발주 대시보드입니다.',
+    alt: '모두의 발주 대시보드에 표시된 보유 포인트, 월별 발주 추이, 발주 달력과 배송 내역',
+    screenshots: [
+        { src: './img/frontend/mobal-order.jpg?v=2', alt: '발주 신청 창에서 식용유첨가제 3통의 수량, 배송지, 총액과 보유 포인트를 확인하는 화면' },
+        { src: './img/frontend/mobal-mobile.webp', alt: '모바일 대시보드와 발주 신청, 발주 현황 화면에 공통으로 배치한 하단 메뉴' }
+    ],
     url: ''
 });
 
 // Compressed previews are for the gallery only. Keep original images for project details.
 const previewIds = new Set([3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17,
     19, 20, 21, 22, 23, 24, 25, 26, 27, 30, 32, 33, 34, 35, 36, 37, 38, 39, 40,
-    41, 42, 43, 45, 48, "ai-library-unknown-wife", "ai-sesangmansa-nurse"]);
+    41, 42, 43, 45, 47, 48, "ai-library-unknown-wife", "ai-sesangmansa-nurse"]);
 for (const item of window.portfolioData) {
     if (previewIds.has(item.id)) item.preview = "./img/thumbs/" + item.id + ".webp";
 }
