@@ -53,13 +53,12 @@ img, video { display: block; max-width: 100%; height: auto; }
 }
 .skipLink:focus { transform: none; }
 .scrollProgress { position: fixed; z-index: 60; inset: 0 0 auto; height: 3px; background: var(--jade); transform: scaleX(0); transform-origin: left; }
-.motionCursor {
-    position: fixed; z-index: 55; top: -13px; left: -13px; width: 26px; height: 26px;
-    border: 1px solid white; mix-blend-mode: difference; border-radius: 50%;
-    pointer-events: none; opacity: 0; transition: opacity 160ms, scale 200ms;
+/* Both native cursor states share the same arrow tip and click point. */
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+    body { cursor: url("../img/icon/cursor.svg") 2 2, auto; }
+    a[href]:not(.fullImage), button:enabled { cursor: url("../img/icon/cursor-link.svg") 2 2, pointer; }
+    video[controls] { cursor: auto; }
 }
-.motionCursor.is-active { scale: 1.55; }
-@media (pointer: coarse) { .motionCursor { display: none; } }
 
 /* Navigation and opening film */
 .header, .mainVisual { color: var(--paper); background: var(--ink); }
@@ -460,6 +459,5 @@ body.modal-open { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
-    .motionCursor { display: none; }
     .card button:is(:hover,:focus-visible) .card-image, .titleReplay:hover .globe { transform: none; }
 }

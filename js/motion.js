@@ -6,7 +6,6 @@
     const film = document.getElementById("heroFilm");
     const band = document.querySelector(".kineticBand");
     const track = band.querySelector(".kineticTrack");
-    const cursor = document.querySelector(".motionCursor");
 
     // Each track travels its own width. Keep enough exact copies for wide screens.
     function fillBand() {
@@ -59,15 +58,6 @@
     reduce.addEventListener("change", preferences);
     title.addEventListener("click", playTitle);
     if (!location.hash || location.hash === "#body") playTitle();
-
-    // A single pointer listener also covers controls created after filtering.
-    document.addEventListener("pointermove", (event) => {
-        if (reduce.matches || event.pointerType !== "mouse") return;
-        cursor.style.opacity = "1";
-        cursor.style.transform = "translate3d(" + event.clientX + "px," + event.clientY + "px,0)";
-        cursor.classList.toggle("is-active", Boolean(event.target.closest("button,a")));
-    }, { passive: true });
-    document.documentElement.addEventListener("pointerleave", () => { cursor.style.opacity = "0"; });
 
     const reveal = new IntersectionObserver((entries) => {
         entries.forEach(({ isIntersecting, target }) => {
