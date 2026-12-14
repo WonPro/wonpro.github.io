@@ -826,7 +826,7 @@ window.portfolioData = [
         id: 38,
         category: "etc",
         type: "image",
-        title: "인스타 스토리 가구 홍보",
+        title: "다이닝 컬렉션 · 인스타 스토리",
         description: "신규 상품 홍보용 인스타 스토리 디자인",
         thumbnail: "./img/etc/260629_스토리.jpg",
         image: "./img/etc/260629_스토리.jpg",
@@ -837,7 +837,7 @@ window.portfolioData = [
             "인스타 스토리 디자인"
         ],
         skills: [],
-        alt: "신규 상품 인스타 스토리 디자인",
+        alt: "다이닝 컬렉션 홍보용 인스타 스토리",
         featured: false
     },
 	
@@ -845,7 +845,7 @@ window.portfolioData = [
         id: 39,
         category: "etc",
         type: "image",
-        title: "인스타 스토리 가구 홍보",
+        title: "더블 침대 · 인스타 스토리",
         description: "신규 상품 홍보용 인스타 스토리 디자인",
         thumbnail: "./img/etc/260703_스토리.jpg",
         image: "./img/etc/260703_스토리.jpg",
@@ -856,7 +856,7 @@ window.portfolioData = [
             "인스타 스토리 디자인"
         ],
         skills: [],
-        alt: "신규 상품 인스타 스토리 디자인",
+        alt: "더블 침대 홍보용 인스타 스토리",
         featured: false
     },
 	
@@ -864,7 +864,7 @@ window.portfolioData = [
         id: 40,
         category: "etc",
         type: "image",
-        title: "인스타 스토리 가구 홍보",
+        title: "부모님을 위한 소파 · 인스타 스토리",
         description: "상품 홍보용 인스타 스토리 디자인",
         thumbnail: "./img/etc/260704_스토리.jpg",
         image: "./img/etc/260704_스토리.jpg",
@@ -875,7 +875,7 @@ window.portfolioData = [
             "인스타 스토리 디자인"
         ],
         skills: [],
-        alt: "상품 홍보 인스타 스토리 디자인",
+        alt: "부모님을 위한 소파 홍보용 인스타 스토리",
         featured: false
     },
 	
@@ -883,7 +883,7 @@ window.portfolioData = [
         id: 41,
         category: "etc",
         type: "image",
-        title: "인스타 스토리 매장 홍보",
+        title: "가구 배송 서비스 · 인스타 스토리",
         description: "매장 홍보용 인스타 스토리 디자인",
         thumbnail: "./img/etc/260711_스토리.jpg",
         image: "./img/etc/260711_스토리.jpg",
@@ -894,7 +894,7 @@ window.portfolioData = [
             "인스타 스토리 디자인"
         ],
         skills: [],
-        alt: "매장 홍보 인스타 스토리 디자인",
+        alt: "가구 배송 서비스 홍보용 인스타 스토리",
         featured: false
     },
 	
@@ -902,7 +902,7 @@ window.portfolioData = [
         id: 42,
         category: "etc",
         type: "image",
-        title: "인스타 스토리 할인 홍보",
+        title: "가구 특가 안내 · 인스타 스토리",
         description: "매장 할인 홍보용 인스타 스토리 디자인",
         thumbnail: "./img/etc/260628_스토리.jpg",
         image: "./img/etc/260628_스토리.jpg",
@@ -913,7 +913,7 @@ window.portfolioData = [
             "인스타 스토리 디자인"
         ],
         skills: [],
-        alt: "매장 할인 홍보 인스타 스토리 디자인",
+        alt: "가구 특가 안내 홍보용 인스타 스토리",
         featured: false
     },
 	
@@ -921,7 +921,7 @@ window.portfolioData = [
         id: 43,
         category: "etc",
         type: "image",
-        title: "인스타 스토리 매장 홍보",
+        title: "공간 설계 상담 · 인스타 스토리",
         description: "매장 홍보용 인스타 스토리 디자인",
         thumbnail: "./img/etc/260715_스토리.jpg",
         image: "./img/etc/260715_스토리.jpg",
@@ -932,26 +932,33 @@ window.portfolioData = [
             "인스타 스토리 디자인"
         ],
         skills: [],
-        alt: "매장 홍보 인스타 스토리 디자인",
+        alt: "공간 설계 상담 홍보용 인스타 스토리",
         featured: false
     },
-];// Shared project records: the same project appears in development and design filters.
+];
+
+// Shared project records: the same project appears in development and design filters.
 const groupBuying = window.portfolioData.find((item) => item.id === 30);
 Object.assign(groupBuying, {
     categories: ['frontend', 'uiux'], featured: true,
+    cardTitle: '공동구매 플랫폼',
+    cardSummary: '서비스 제안부터 UI 설계, 브랜드·인플루언서·관리자 화면 구현까지 맡았습니다.',
+    cardSkills: ['Vue 3', 'Vuex', 'Tailwind CSS', 'Figma'],
+    alt: '셀러커넥트의 상품 목록과 상세, 마이페이지, 공동구매 신청 화면',
     title: '공동구매 플랫폼 UI 설계 및 프론트엔드 구현',
     description: '공동구매 플랫폼 UI 설계 및 프론트엔드 구현',
     overview: '브랜드와 인플루언서를 연결하는 공동구매 플랫폼입니다. 브랜드는 자사 제품과 인플루언서의 매칭을 요청하고, 판매로 발생한 주문의 배송과 CS를 담당합니다. 인플루언서는 제안된 제품 중 판매할 제품을 선택해 판매를 요청하고, 수락 후 판매 활동에 따른 수수료를 정산받습니다. 마스터 관리자는 별도 관리자 사이트에서 전체 흐름을 관리합니다.',
     role: ['서비스 역제안 및 제안서 작성', '서비스 기획·화면 설계·기능 설계', 'UI/UX 및 추가 UI 컴포넌트 디자인 전담', 'LLM을 활용한 Vue.js 기반 프론트엔드 전반 구현 및 백엔드 개발자와 협업'],
     skills: ['Vue 3', 'JavaScript', 'Vue Router', 'Vuex', 'Axios', 'SCSS', 'Tailwind CSS', 'Vite', 'Figma', 'Photoshop'],
     features: ['브랜드·인플루언서 두 회원 유형의 회원가입·로그인 화면', '상품 검색·목록·상세 화면', '브랜드의 제품·인플루언서 매칭 요청 화면', '인플루언서의 광고제품 선택·판매 요청 및 공동구매 신청 화면', '주문·판매 수수료 정산 관리 화면', '회원 유형별 업무와 매칭·판매·주문·정산 흐름을 관리하는 마스터 관리자 사이트 구현', '계정 관리, 문의·공지사항 화면', '버튼·입력창·모달·상품 카드 등 공통 UI 컴포넌트', 'Vue Router 기반 페이지 이동과 일부 경로 접근 제어', 'Vuex 기반 데이터 관리', 'SCSS·Tailwind CSS를 활용한 스타일과 반응형 구성'],
-    process: '클라이언트에게 서비스를 역제안하는 프로젝트로, 제안서 작성부터 화면 설계와 기능 설계까지 혼자 담당했습니다. 개발 과정에서 추가로 필요한 UI 컴포넌트 디자인도 전담했습니다. 프론트엔드는 ChatGPT 등 LLM을 활용해 구현하고 백엔드 개발자와 협업했습니다. 실제 테스트 데이터가 준비되기 전에는 임시 JSON 데이터를 만들어 데이터 표시와 UI 동작을 확인했습니다.',
+    process: '클라이언트에게 서비스를 역제안하는 프로젝트로, 제안서 작성부터 화면 설계와 기능 설계까지 혼자 담당했습니다. 개발 과정에서 추가로 필요한 UI 컴포넌트 디자인도 전담했습니다. 백엔드 개발자와 협업하며 LLM을 활용한 바이브 코딩으로 프론트엔드를 구현했습니다. 실제 테스트 데이터가 준비되기 전에는 임시 JSON 데이터를 만들어 데이터 표시와 UI 동작을 확인했습니다.',
     verification: '모든 기능의 서버 연동, 실제 운영, 테스트 완료 여부는 확인되지 않았습니다.',
     imageCaption: '공동구매 플랫폼 SELLERCONNECT의 기존 UI 디자인 자료입니다. 상품 목록·상세, 마이페이지, 공동구매 신청 화면을 보여줍니다.'
 });
 window.portfolioData.unshift(groupBuying);
 window.portfolioData = window.portfolioData.filter((item, index, items) => items.findIndex((other) => other.id === item.id) === index);
 window.portfolioData.splice(1, 0, {
+    cardTitle: '가상화폐 거래 시뮬레이션',
     id: 44, category: 'frontend', title: '가상화폐 거래 웹서비스 프론트엔드 구현',
     description: '가상화폐 거래 웹서비스 프론트엔드 구현',
     overview: '실제 코인시장 데이터를 활용해 가상으로 코인을 매매하는 거래 시뮬레이션 웹서비스입니다.',
@@ -965,6 +972,8 @@ window.portfolioData.splice(1, 0, {
 window.portfolioData.splice(1, 0,
     {
         id: 45,
+        cardTitle: '클린온 청소서비스',
+        cardSkills: ['HTML', 'jQuery', 'Google Forms'],
         category: 'frontend',
         categories: ['frontend', 'uiux', 'homepage'],
         title: '클린온 청소서비스 웹사이트 UI 설계 및 프론트엔드 구현',
@@ -984,6 +993,8 @@ window.portfolioData.splice(1, 0,
     },
     {
         id: 46,
+        cardTitle: '먹깨비 신문고',
+        cardSkills: ['Vue 3', 'Vuex 4', 'Tailwind CSS'],
         category: 'frontend',
         title: '먹깨비 신문고 민원 관리 UI 및 프론트엔드 구현',
         description: '먹깨비 신문고 민원 관리 UI 및 프론트엔드 구현',
@@ -991,7 +1002,7 @@ window.portfolioData.splice(1, 0,
         role: ['UI 디자인, 반응형 화면 구성, 프론트엔드 구현 전반 수행'],
         skills: ['Vue 3', 'JavaScript', 'Vue Router 4', 'Vuex 4', 'Tailwind CSS', 'Vue CLI'],
         features: ['민원 게시판 목록 및 표시 개수 설정', '민원 작성·조회·수정·삭제와 관리자 답변', 'Vue를 활용한 민원 작성의 비동기 처리와 화면 갱신'],
-        process: 'Vue를 활용해 페이지 전체를 새로고침하지 않고 민원 작성과 목록 갱신이 이루어지도록 구현했습니다.',
+        process: 'Vue로 민원을 작성하면 페이지를 새로고침하지 않고 목록이 갱신되도록 구현했습니다. 더미 데이터를 사용해 작성과 답변 흐름을 확인했습니다.',
         verification: '제공된 소스는 dummyData 기반으로 동작합니다. 로그인·회원가입과 민원·답변 변경은 브라우저 메모리에서 처리하며, 새로고침 이후 데이터 보존이나 서버 인증·권한 검증·백엔드 API 연동 완료를 의미하지 않습니다.',
         coverText: '민원 목록 · 작성 · 답변 UI',
         thumbnail: '', image: '', url: ''
@@ -1011,15 +1022,17 @@ window.portfolioData.forEach((item) => {
 });
 window.portfolioData.splice(1, 0, {
     id: 47,
+    cardTitle: '모두의 발주',
+    cardSkills: ['Vue 3', 'Chart.js', 'Tailwind CSS'],
     category: 'frontend',
     categories: ['frontend', 'uiux'],
     title: '모두의 발주 UI 디자인 및 프론트엔드 구현',
     description: '모두의 발주 UI 디자인 및 프론트엔드 구현',
-    overview: '매장 운영자가 발주 신청·배송 현황·포인트 및 거래 내역을 확인할 수 있도록 구성한 웹서비스 프론트엔드.',
+    overview: '매장 운영자가 상품을 발주하고 배송 현황, 포인트 잔액과 거래 내역을 확인하는 웹서비스입니다.',
     role: ['UI 디자인과 프론트엔드 구현 전반 직접 수행', '반응형 화면과 사용자 입력·페이지 이동 구성'],
     skills: ['Vue 3', 'Vue Router 4', 'Tailwind CSS', 'Vite', 'Chart.js', 'vue-chartjs', 'v-calendar'],
     features: ['로그인·회원가입·가입 대기 화면', '잔액·발주 현황·최근 내역을 표시하는 대시보드', 'Chart.js 기반 월별 발주 금액 차트와 달력', '품목 선택, 수량 입력, 배송지 선택·추가와 발주 확인 모달', '수량·배송지·포인트 잔액 검증과 발주 완료 화면', '월·품목·배송 상태별 발주 내역 필터', '포인트 충전·출금 UI와 거래 내역 필터', '프로필·배송지 관리 화면', 'Vue composable 기반 사용자·품목·주문·지갑·거래 상태 관리', '거래 내역의 localStorage 저장·불러오기'],
-    process: '화면에 필요한 정보를 관리하고, 품목 가격과 수량에 따라 발주 금액이 자동으로 계산되도록 구현했습니다. 수량·배송지·잔액을 확인한 뒤 발주 확인창과 완료 화면으로 연결했습니다. 월별 주문 금액은 차트로 보여주고, 거래 내역은 브라우저에 저장하도록 구성했습니다.',
+    process: '테스트 데이터로 발주 흐름을 구성하고 품목 가격과 수량에 따라 금액을 자동으로 계산하도록 구현했습니다. 수량·배송지·잔액을 확인한 뒤 발주 확인창과 완료 화면으로 연결했습니다. 월별 주문 금액은 차트로 보여주고, 거래 내역은 브라우저에 저장하도록 구성했습니다.',
     verification: '제공된 소스를 빌드해 테스트 계정으로 대시보드와 발주 입력 모달을 실제로 확인했습니다. 원본의 로그인·주문·지갑은 테스트 데이터와 로컬 상태 기반이며, 실제 서버 인증·주문 접수·결제·충전·출금 연동 완료를 의미하지 않습니다. 발주 완료 화면 이동과 발주 내역의 서버 저장은 구분합니다.',
     thumbnail: './img/frontend/mobal-dashboard.jpg',
     image: './img/frontend/mobal-dashboard.jpg',
@@ -1028,3 +1041,11 @@ window.portfolioData.splice(1, 0, {
     screenshots: [{src: './img/frontend/mobal-order.jpg', alt: '모두의 발주 품목 수량, 배송지 선택, 총액과 포인트 잔액을 확인하는 발주 입력 모달', caption: '실제 로컬 실행 화면: 발주 입력 모달. 테스트 데이터 기반 화면입니다.'}],
     url: ''
 });
+
+// Compressed previews are for the gallery only. Keep original images for project details.
+const previewIds = new Set([3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17,
+    19, 20, 21, 22, 23, 24, 25, 26, 27, 30, 32, 33, 34, 35, 36, 37, 38, 39, 40,
+    41, 42, 43, 45, "ai-library-unknown-wife", "ai-sesangmansa-nurse"]);
+for (const item of window.portfolioData) {
+    if (previewIds.has(item.id)) item.preview = "./img/thumbs/" + item.id + ".webp";
+}
