@@ -981,16 +981,32 @@ Object.assign(groupBuying, {
 window.portfolioData.unshift(groupBuying);
 window.portfolioData = window.portfolioData.filter((item, index, items) => items.findIndex((other) => other.id === item.id) === index);
 window.portfolioData.splice(1, 0, {
-    cardTitle: '가상화폐 거래 시뮬레이션',
-    id: 44, category: 'frontend', title: '가상화폐 거래 웹서비스 프론트엔드 구현',
-    description: '가상화폐 거래 웹서비스 프론트엔드 구현',
-    overview: '실제 코인시장 데이터를 활용해 가상으로 코인을 매매하는 거래 시뮬레이션 웹서비스입니다.',
-    role: ['바이브 코딩을 활용한 Vue.js 기반 프론트엔드 화면 구현'],
-    skills: ['Vue.js', 'Chart.js', 'Tailwind CSS'],
-    features: ['코인 목록과 차트', '매수·매도 주문창', '보유 자산', '거래 내역'],
-    process: '바이브 코딩을 활용해 거래 화면을 구현했습니다. 외부 코인시장 API 연결은 백엔드 개발자가 담당했습니다.',
-    verification: 'Vue 버전과 상태 관리 도구는 현재 자료에서 확인되지 않았습니다.',
-    thumbnail: '', image: '', url: '', featured: true
+    id: 44,
+    cardTitle: 'ORBIT · 가상화폐 모의투자',
+    cardSkills: ['JavaScript', 'Canvas', 'REST API'],
+    category: 'frontend',
+    categories: ['frontend', 'uiux'],
+    title: 'ORBIT · 가상화폐 거래 시뮬레이션',
+    description: '현물 거래 화면 설계와 가상 자산을 활용한 모의 주문 구현',
+    overview: '비트코인과 이더리움 등 13개 종목의 시세를 살펴보고, 가상 자산으로 매수와 매도를 연습하는 웹서비스입니다. 회원가입이나 입금 없이 바로 시작할 수 있습니다.',
+    role: ['기존 프로젝트의 Vue.js 기반 거래 화면 구현', '포트폴리오용 ORBIT 데모 디자인과 반응형 화면 개발', '공개 시세 조회, 차트 렌더링과 모의 주문 처리 구현'],
+    skills: ['JavaScript', 'HTML', 'CSS', 'Canvas API', 'Binance Market Data API', 'localStorage'],
+    features: [
+        '1분부터 1일까지 차트 주기를 바꾸고 이동평균선, 거래량, 가격대별 누적 주문량을 확인할 수 있습니다.',
+        '호가를 선택하면 지정가 주문창에 가격이 입력됩니다. 수량이나 총액을 직접 입력하거나 보유 잔고의 비율을 선택할 수 있습니다.',
+        '지정가 주문이 미체결 상태일 때는 필요한 잔고를 따로 확보하고, 주문을 취소하면 즉시 돌려줍니다.',
+        '모바일에서는 차트, 호가, 체결, 주문을 탭으로 나누고 매수와 매도 버튼을 화면 아래에 고정했습니다.'
+    ],
+    process: '기존에는 백엔드 개발자가 외부 시세 API를 연결하고 저는 Vue.js와 Chart.js, Tailwind CSS로 거래 화면을 구현했습니다. 공개 데모는 브라우저에서 바이낸스의 공개 시세를 직접 조회하도록 새로 만들었습니다. 연결이 끊기면 예시 시세로 전환하며, 두 시세의 잔고와 주문 기록은 따로 보관합니다.',
+    verification: '실제 거래소에 주문을 전송하지 않는 모의투자 데모입니다. 이미지는 예시 시세로 촬영했습니다.',
+    thumbnail: './img/frontend/orbit-desktop.webp',
+    image: './img/frontend/orbit-desktop.webp',
+    alt: 'ORBIT의 비트코인 호가창, 15분 캔들 차트, 종목별 시세와 지정가 주문창',
+    screenshots: [
+        { src: './img/frontend/orbit-mobile.webp', alt: '모바일에서 확인하는 ORBIT 비트코인 차트, 호가창과 지정가 매수 화면' }
+    ],
+    url: 'https://wonpro.github.io/orbit/',
+    featured: true
 });
 window.portfolioData.splice(1, 0,
     {
@@ -1082,7 +1098,7 @@ window.portfolioData.splice(1, 0, {
 // Compressed previews are for the gallery only. Keep original images for project details.
 const previewIds = new Set([3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17,
     19, 20, 21, 22, 23, 24, 25, 26, 27, 30, 32, 33, 34, 35, 36, 37, 38, 39, 40,
-    41, 42, 43, 45, 46, 47, 48, "ai-library-unknown-wife", "ai-sesangmansa-nurse"]);
+    41, 42, 43, 44, 45, 46, 47, 48, "ai-library-unknown-wife", "ai-sesangmansa-nurse"]);
 for (const item of window.portfolioData) {
     if (previewIds.has(item.id)) item.preview = "./img/thumbs/" + item.id + ".webp";
 }

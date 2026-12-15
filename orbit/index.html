@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#10131a">
+  <meta name="robots" content="noindex,nofollow">
+  <title>ORBIT · 가상화폐 모의투자</title>
+  <meta name="description" content="실제 자금 없이 현물 시장을 체험하세요. ORBIT에서 캔들 차트와 호가를 살피고 가상 자산으로 지정가·시장가 주문을 연습할 수 있습니다.">
+  <meta property="og:title" content="ORBIT · 가상화폐 모의투자">
+  <meta property="og:image" content="https://wonpro.github.io/img/frontend/orbit-desktop.webp">
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin>
+  <link rel="stylesheet" href="orbit.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body data-view="chart">
+  <header class="top">
+    <a href="./" class="brand" aria-label="오빗 거래소 홈"><img src="mark.svg" width="40" height="40" alt="">ORBIT</a>
+    <button class="badge" data-action="help">모의투자</button>
+    <nav class="desktop-nav" aria-label="주 메뉴">
+      <button class="active" data-action="home">거래소</button>
+      <button data-action="markets">시세</button>
+      <button data-action="orders">주문 내역</button>
+    </nav>
+    <div class="utility">
+      <button id="connection" data-action="source" aria-label="시세 연결 설정"><span class="dot"></span><span id="connectionName">시세 연결 중</span><svg class="ic" aria-hidden="true"><use href="icons.svg#ChevronDown"/></svg></button>
+      <button class="icon-button help" data-action="help" aria-label="모의투자 이용 안내" title="이용 안내"><svg class="ic" aria-hidden="true"><use href="icons.svg#CircleHelp"/></svg></button>
+      <button class="icon-button" data-action="theme" aria-label="밝은 화면으로 전환" title="화면 테마"><svg class="ic" aria-hidden="true"><use href="icons.svg#Sun"/></svg></button>
+      <button class="wallet" data-action="assets"><svg class="ic" aria-hidden="true"><use href="icons.svg#Wallet"/></svg><span>내 자산</span></button>
+    </div>
+  </header>
+  <main class="exchange">
+    <section class="panel stats" aria-label="선택한 종목 시세">
+      <div class="pair-box">
+        <button id="pair" data-action="markets" aria-label="거래 종목 선택"></button>
+        <button class="icon-button favorite" id="favorite" aria-label="관심 종목" data-action="star"><svg class="ic" aria-hidden="true"><use href="icons.svg#Star"/></svg></button>
+      </div>
+      <div id="last"></div>
+      <dl id="metrics"></dl>
+    </section>
+    <nav class="view-tabs tabbed" aria-label="거래 화면">
+      <button data-view="chart" class="active">차트</button>
+      <button data-view="book">호가</button>
+      <button data-view="tape">체결</button>
+      <button data-view="order">주문</button>
+    </nav>
+    <section class="panel book" aria-label="호가창">
+      <div class="block-title"><h2>호가창</h2>
+        <div id="bookMode" class="book-controls">
+          <button data-book="both" aria-label="매도와 매수 호가" title="전체 호가" class="active"></button>
+          <button data-book="buy" aria-label="매수 호가" title="매수 호가"></button>
+          <button data-book="sell" aria-label="매도 호가" title="매도 호가"></button>
+        </div>
+        <label class="step"><select id="step" aria-label="호가 단위"></select><svg class="ic" aria-hidden="true"><use href="icons.svg#ChevronDown"/></svg></label>
+      </div>
+      <div class="rows3 labels"><span>가격 (USDT)</span><span>수량 (<b data-unit></b>)</span><span>누적 (<b data-unit></b>)</span></div>
+      <div id="asks" class="levels"></div>
+      <button class="mid" id="mid" title="주문 가격에 적용" data-action="last"></button>
+      <div id="bids" class="levels"></div>
+      <div class="pressure" id="pressure"></div>
+    </section>
+    <section id="chart" class="panel chart">
+      <div class="block-title tabbed">
+        <button data-chart="price" class="active">가격 차트</button>
+        <button data-chart="depth">깊이 차트</button>
+        <div class="chart-buttons">
+          <button data-action="expand" class="icon-button" title="차트 확대" aria-label="차트 확대"><svg class="ic" aria-hidden="true"><use href="icons.svg#Maximize"/></svg></button>
+        </div>
+      </div>
+      <div class="chart-body">
+        <div class="chart-tools">
+          <div id="periods">
+            <button data-min="1">1분</button><button data-min="5">5분</button><button data-min="15" class="active">15분</button><button data-min="60">1시간</button><button data-min="240">4시간</button><button data-min="1440">1일</button>
+          </div>
+          <span class="divider"></span>
+          <button class="icon-button active" data-mode="candles" aria-label="캔들 차트" title="캔들 차트"><svg class="ic" aria-hidden="true"><use href="icons.svg#ChartCandlestick"/></svg></button>
+          <button class="icon-button" data-mode="line" aria-label="선 차트" title="선 차트"><svg class="ic" aria-hidden="true"><use href="icons.svg#ChartLine"/></svg></button>
+          <button id="indicator" data-action="indicators" aria-label="지표 설정" title="지표 설정" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="icons.svg#Settings2"/></svg><span>지표</span></button>
+          <div id="indicators" hidden>
+            <label><input type="checkbox" id="ma" checked>이동평균선</label>
+            <label><input type="checkbox" id="volume" checked>거래량</label>
+          </div>
+        </div>
+        <div class="legends">
+          <div id="ohlc"></div>
+          <div id="legend"></div>
+        </div>
+        <div class="plot">
+          <canvas id="candles" aria-label="시세 차트. 드래그로 이동하고 스크롤로 확대할 수 있습니다."></canvas>
+          <div class="zoom">
+            <button data-action="out" aria-label="축소"><svg class="ic" aria-hidden="true"><use href="icons.svg#Minus"/></svg></button>
+            <button data-action="in" aria-label="확대"><svg class="ic" aria-hidden="true"><use href="icons.svg#Plus"/></svg></button>
+            <button data-action="resetChart" aria-label="차트 위치 초기화"><svg class="ic" aria-hidden="true"><use href="icons.svg#RotateCcw"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="depth" hidden>
+        <div class="depth-key"><span class="up">● 매수 누적</span><span class="down">● 매도 누적</span></div>
+        <canvas id="depth" aria-label="매수·매도 누적 수량"></canvas>
+      </div>
+      <div id="loading" role="status">시세를 불러오는 중입니다</div>
+    </section>
+    <section class="panel pairs" aria-label="종목 시세"></section>
+    <section class="panel order">
+      <div class="block-title">
+        <h2>현물 주문</h2>
+        <span class="divider"></span>
+        <button data-type="limit" class="active">지정가</button>
+        <button data-type="market">시장가</button>
+        <button class="icon-button" data-action="help" aria-label="주문 방법" title="주문 방법"><svg class="ic" aria-hidden="true"><use href="icons.svg#CircleHelp"/></svg></button>
+        <small>모의투자</small>
+      </div>
+      <div class="side-tabs"><button data-side="buy" class="active">매수</button><button data-side="sell">매도</button></div>
+      <div id="tickets"></div>
+    </section>
+    <section class="panel tape">
+      <div class="block-title tabbed">
+        <button data-tape="market" class="active">실시간 체결</button><button data-tape="mine">내 체결</button>
+      </div>
+      <div class="rows3 labels"><span>가격 (USDT)</span><span>수량 (<b data-unit></b>)</span><span>시간</span></div>
+      <div id="trades"></div>
+    </section>
+    <section class="panel ledger" id="ledger">
+      <div class="block-title tabbed">
+        <button data-tab="open" class="active">미체결 <span id="count">0</span></button>
+        <button data-tab="history">주문 내역</button><button data-tab="assets">보유 자산</button>
+        <label class="filter"><input type="checkbox" id="only">현재 종목만</label>
+      </div>
+      <div id="records"></div>
+    </section>
+  </main>
+  <footer><span>ORBIT &nbsp; / &nbsp; 모의투자 전용</span><span>실제 자금이나 주문은 거래소로 전송되지 않습니다.</span><button data-action="help">이용 안내 <svg class="ic" aria-hidden="true"><use href="icons.svg#ChevronRight"/></svg></button></footer>
+  <div class="bottom">
+    <div class="mobile-order"><button data-side="buy">매수</button><button data-side="sell">매도</button></div>
+    <nav aria-label="모바일 메뉴">
+      <button data-action="home" class="active"><svg class="ic" aria-hidden="true"><use href="icons.svg#ChartCandlestick"/></svg>거래소</button>
+      <button data-action="markets"><svg class="ic" aria-hidden="true"><use href="icons.svg#ChartColumn"/></svg>시세</button>
+      <button data-action="orders"><svg class="ic" aria-hidden="true"><use href="icons.svg#ReceiptText"/></svg>주문 내역</button>
+      <button data-action="assets"><svg class="ic" aria-hidden="true"><use href="icons.svg#Wallet"/></svg>내 자산</button>
+    </nav>
+  </div>
+  <dialog id="sheet" aria-labelledby="sheetTitle">
+    <div class="sheet-head"><h2 id="sheetTitle"></h2><button class="icon-button" data-action="close" aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="icons.svg#X"/></svg></button></div>
+    <div id="sheetBody"></div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+  <noscript>모의 거래 화면을 사용하려면 자바스크립트를 켜 주세요.</noscript>
+</body>
+</html>
