@@ -1019,25 +1019,31 @@ window.portfolioData.splice(1, 0,
         cardTitle: '먹깨비 신문고',
         cardSkills: ['Vue 3', 'Vuex 4', 'Tailwind CSS'],
         category: 'frontend',
-        title: '먹깨비 신문고 민원 관리 UI 및 프론트엔드 구현',
-        description: '먹깨비 신문고 민원 관리 UI 및 프론트엔드 구현',
-        overview: '먹깨비 앱을 사용하는 배달원의 민원 접수를 위한 웹서비스입니다.',
-        role: ['UI 디자인, 반응형 화면 구성, 프론트엔드 구현 전반 수행'],
+        categories: ['frontend', 'uiux'],
+        title: '먹깨비 신문고 · 제주 라이더 민원 게시판',
+        description: '라이더 민원 접수와 운영팀 답변 화면 리디자인 및 프론트엔드 구현',
+        overview: '제주에서 활동하는 먹깨비 라이더가 배차, 정산, 앱 이용 중 겪은 불편을 접수하고 운영팀의 답변을 확인하는 반응형 게시판입니다.',
+        role: ['민원 목록·작성·답변 화면 리디자인', '제주 라이더 일러스트 제작', '라이더와 운영팀의 역할에 따른 화면 및 기능 구현'],
         skills: ['Vue 3', 'JavaScript', 'Vue Router 4', 'Vuex 4', 'Tailwind CSS', 'Vue CLI'],
-        features: ['민원 게시판 목록 및 표시 개수 설정', '민원 작성·조회·수정·삭제와 관리자 답변', 'Vue를 활용한 민원 작성의 비동기 처리와 화면 갱신'],
-        process: 'Vue로 민원을 작성하면 페이지를 새로고침하지 않고 목록이 갱신되도록 구현했습니다. 더미 데이터를 사용해 작성과 답변 흐름을 확인했습니다.',
-        verification: '제공된 소스는 dummyData 기반으로 동작합니다. 로그인·회원가입과 민원·답변 변경은 브라우저 메모리에서 처리하며, 새로고침 이후 데이터 보존이나 서버 인증·권한 검증·백엔드 API 연동 완료를 의미하지 않습니다.',
-        coverText: '민원 목록 · 작성 · 답변 UI',
-        thumbnail: '', image: '', url: ''
+        features: [
+            '답변 대기와 완료 건수를 한눈에 보고, 여섯 가지 민원 유형과 제목으로 원하는 글을 찾을 수 있습니다.',
+            '모바일에서는 표를 카드 목록으로 바꿔 긴 제목과 처리 상태를 가로 스크롤 없이 읽을 수 있습니다.',
+            '작성자 이름은 일부만 표시하고, 본문과 답변은 작성자와 운영팀 화면에서만 보여줍니다.',
+            '운영팀이 답변을 등록하면 해당 민원의 상태와 목록의 답변 건수가 함께 바뀝니다.'
+        ],
+        process: '여러 민원을 연달아 확인할 때마다 검색 조건을 다시 입력해야 했습니다. Vue Router로 검색어와 필터, 페이지 번호를 유지해 상세 화면에서 돌아오면 보던 목록이 그대로 표시됩니다. 예시 민원 28건으로 라이더의 접수부터 운영팀의 답변까지 테스트했습니다.',
+        verification: '브라우저에서 예시 데이터로 동작하는 데모입니다. 서버로 민원을 전송하지 않으며 새로고침하면 입력한 내용이 초기화됩니다.',
+        thumbnail: './img/frontend/mukkebi-desktop.jpg?v=2',
+        image: './img/frontend/mukkebi-desktop.jpg?v=2',
+        imageCaption: '제주 라이더의 예시 민원을 담은 먹깨비 신문고 게시판입니다.',
+        alt: '제주 해안과 배달 라이더 일러스트 아래에 민원 유형, 제목, 답변 상태를 정리한 먹깨비 신문고 게시판',
+        screenshots: [
+            { src: './img/frontend/mukkebi-reply.webp', alt: '화면이 꺼지면 배차 알림이 울리지 않는다는 라이더의 문의와 먹깨비 운영팀의 답변' },
+            { src: './img/frontend/mukkebi-mobile.webp', alt: '모바일에서 민원 목록을 살펴보고 새 민원을 작성한 뒤 운영팀 답변을 확인하는 세 화면' }
+        ],
+        url: ''
     }
 );
-const mukkebiProject = window.portfolioData.find((item) => item.id === 46);
-Object.assign(mukkebiProject, {
-    thumbnail: './img/frontend/mukkebi-desktop.jpg',
-    image: './img/frontend/mukkebi-desktop.jpg',
-    imageCaption: '제공된 먹깨비 신문고 소스를 빌드해 로컬에서 실행한 민원 목록 화면입니다. 화면 데이터는 원본의 더미 데이터입니다.',
-    alt: '먹깨비 신문고의 민원 목록, 답변 상태, 페이지 이동 및 새 요청 작성 화면'
-});
 window.portfolioData.forEach((item) => {
     if (['detail', 'etc'].includes(item.category)) {
         item.skills = ['Photoshop', 'Illustrator', 'Figma'];
@@ -1076,7 +1082,7 @@ window.portfolioData.splice(1, 0, {
 // Compressed previews are for the gallery only. Keep original images for project details.
 const previewIds = new Set([3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17,
     19, 20, 21, 22, 23, 24, 25, 26, 27, 30, 32, 33, 34, 35, 36, 37, 38, 39, 40,
-    41, 42, 43, 45, 47, 48, "ai-library-unknown-wife", "ai-sesangmansa-nurse"]);
+    41, 42, 43, 45, 46, 47, 48, "ai-library-unknown-wife", "ai-sesangmansa-nurse"]);
 for (const item of window.portfolioData) {
     if (previewIds.has(item.id)) item.preview = "./img/thumbs/" + item.id + ".webp";
 }
