@@ -28,6 +28,8 @@
 
     function initScrollEvents() {
         const topButton = getElement(".topBtn");
+        const dock = getElement(".utilityDock");
+        const band = getElement(".kineticBand");
         const header = getElement(".header");
         const progress = getElement(".scrollProgress");
         const portfolio = getElement("#portfolio");
@@ -35,6 +37,12 @@
 
         function update() {
             const bottom = document.documentElement.scrollHeight - innerHeight;
+            const bandRect = band.getBoundingClientRect();
+            const dockRect = dock.getBoundingClientRect();
+            const overlaps = dockRect.top < bandRect.bottom && dockRect.bottom > bandRect.top;
+            // Fade the moving line before it runs under Sound, only while the two intersect.
+            if (overlaps) band.style.setProperty("--dock-space", (bandRect.right - dockRect.left + 32) + "px");
+            else band.style.removeProperty("--dock-space");
             progress.style.transform = "scaleX(" + Math.min(1, scrollY / Math.max(1, bottom)) + ")";
             header.classList.toggle("sticky", scrollY > 4);
             topButton.hidden = portfolio.getBoundingClientRect().top > innerHeight / 2;
@@ -46,7 +54,10 @@
             requestAnimationFrame(update);
         }
         window.addEventListener("scroll", schedule, { passive: true });
-        new ResizeObserver(schedule).observe(document.body);
+        window.addEventListener("resize", schedule);
+        const sizes = new ResizeObserver(schedule);
+        sizes.observe(document.body);
+        sizes.observe(dock);
         topButton.addEventListener("click", () => {
             history.replaceState(history.state, "", location.pathname + location.search);
             getElement(".logoLink").focus({ preventScroll: true });
@@ -315,12 +326,39 @@
         return element;
     }
 
+    function showCategories(container, categories, videoType) {
+        const selected = state.currentPortfolioCategory;
+        const ordered = categories.includes(selected)
+            ? [selected, ...categories.filter((key) => key !== selected)]
+            : categories;
+        const labels = ordered.map((key) => {
+            const label = span("project-category", categoryNames[key]);
+            label.dataset.category = key;
+            if (key === selected) label.classList.add("is-current");
+
+            const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+            svg.setAttribute("aria-hidden", "true");
+            const use = document.createElementNS(svg.namespaceURI, "use");
+            use.setAttribute("href", "#category-" + key);
+            svg.append(use);
+            label.prepend(svg);
+            if (key === "ai-video" && videoType) {
+                const type = span("video-type", videoType);
+                type.lang = "ko";
+                label.append(type);
+            }
+            return label;
+        });
+        container.replaceChildren(...labels);
+    }
+
     function createPortfolioCard(item) {
         const card = document.createElement("article");
         const categories = item.categories ?? [item.category];
         const featured = Boolean(item.cardSummary);
         card.className = "card";
         card.dataset.category = categories.join(" ");
+        if (item.videoType) card.dataset.videoType = item.videoType;
         card.dataset.id = item.id;
         if (featured) card.classList.add("featured");
 
@@ -348,16 +386,20 @@
         }
 
         const copy = span("card-copy");
-        const label = featured ? "Featured  /  Sellerconnect" : categoryNames[categories[0]];
-        copy.append(span("card-category", label), span("description", item.cardTitle || item.title));
+        const labels = span("project-categories");
+        labels.lang = "en";
+        labels.id = "categories-" + item.id;
+        button.setAttribute("aria-describedby", labels.id);
+        if (featured) copy.append(span("featured-label", "Featured  /  Sellerconnect"));
+        copy.append(labels, span("description", item.cardTitle || item.title));
         if (featured) {
             copy.append(span("card-summary", item.cardSummary));
         }
         const skills = item.cardSkills || (item.skills || []).slice(0, 3);
         copy.append(span("card-skills", skills.join("  ·  ")));
-        const arrow = span("card-open");
-        arrow.innerHTML = '<svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>';
-        copy.append(arrow);
+        const detailIcon = span("card-open");
+        detailIcon.setAttribute("aria-hidden", "true");
+        copy.append(detailIcon);
         button.append(frame, copy);
         card.append(button);
         return card;
@@ -406,6 +448,7 @@
         filteredCards
             .slice(startIndex, endIndex)
             .forEach((card) => {
+                showCategories(getElement(".project-categories", card), card.dataset.category.split(" "), card.dataset.videoType);
                 card.classList.remove("hidden");
             });
 
@@ -636,13 +679,12 @@
 
         state.lastFocusedElement = opener ?? document.activeElement;
 
-        getElement("#modalCategory").textContent = (item.categories || [item.category])
-            .map((key) => categoryNames[key]).join("   /   ");
+        showCategories(getElement("#modalCategory"), item.categories ?? [item.category], item.videoType);
         document.getElementById("modalTitle").textContent = item.title;
         const details = document.getElementById("projectDetails");
         const projectVideo = document.getElementById("projectVideo");
         projectVideo.replaceChildren();
-        projectVideo.hidden = !item.video;
+        projectVideo.hidden = !item.video && !item.watchUrl;
         projectVideo.classList.toggle("projectVideo--portrait", item.videoOrientation === "portrait");
         if (item.video) {
             const video = document.createElement("video");
@@ -684,8 +726,18 @@
             link.href = item.watchUrl;
             link.target = "_blank";
             link.rel = "noopener noreferrer";
-            link.textContent = "YouTube에서 전체 영상 보기 ↗ (새 창)";
-            details.append(link);
+            const label = (item.watchPlatform || "YouTube") + "에서 전체 영상 보기 ↗ (새 창)";
+            if (item.video) {
+                link.textContent = label;
+                details.append(link);
+            } else {
+                const poster = document.createElement("img");
+                poster.src = item.thumbnail;
+                poster.alt = item.alt || item.title;
+                link.className = "watchPoster";
+                link.append(poster, span("watchLabel", label));
+                projectVideo.append(link);
+            }
         }
         if (item.url) {
             const link = document.createElement("a");
@@ -694,7 +746,7 @@
             details.append(link);
             section("링크 안내", "현재 운영 화면은 작업 당시 결과와 다를 수 있습니다.");
         }
-        popupImage.hidden = !!item.video || (!item.image && !item.thumbnail);
+        popupImage.hidden = !!item.video || (!item.image && (!item.thumbnail || !!item.watchUrl));
         const jump = getElement(".jumpImages");
         jump.hidden = popupImage.hidden || !item.features?.length;
         const imageLink = popupImage.parentElement;

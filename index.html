@@ -28,7 +28,7 @@
         <link rel="icon" href="img/icon/favicon-v2.svg?v=3" type="image/svg+xml">
         <link rel="alternate icon" href="img/icon/img_favicon.png" type="image/png">
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin="anonymous">
-        <link rel="stylesheet" href="css/common.css?v=20261215-8">
+        <link rel="stylesheet" href="css/common.css?v=20261215-13">
         <link rel="preload" href="video/won-motion.webp?v=2" as="image">
         <script defer src="js/hero-film.js?v=20261215-1"></script>
     </head>
@@ -45,6 +45,29 @@
             </symbol>
             <symbol id="burst" viewBox="0 0 100 100">
                 <path d="M50 0V100M0 50H100M25 6.7 75 93.3M6.7 25 93.3 75M6.7 75 93.3 25M25 93.3 75 6.7" stroke="currentColor" stroke-width="9"/>
+            </symbol>
+            <symbol id="category-frontend" viewBox="0 0 24 24">
+                <path d="m7 6-5.5 6L7 18m10-12 5.5 6L17 18M14 3l-4 18"/>
+            </symbol>
+            <symbol id="category-uiux" viewBox="0 0 24 24">
+                <path d="m3 21 3-13 8-3 5 5-3 8-13 3Zm0 0 7-7M13 4l2-2 7 7-2 2"/>
+                <circle cx="11.5" cy="12.5" r="2"/>
+            </symbol>
+            <symbol id="category-detail" viewBox="0 0 24 24">
+                <path d="M3 3h9l10 10-9 9L3 12Z"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+            </symbol>
+            <symbol id="category-etc" viewBox="0 0 24 24">
+                <path d="M6 3h12a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4h-6l-6 4v-4a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Z"/>
+                <path d="M7 10.5h.1m4.9 0h.1m4.9 0h.1" stroke-width="3"/>
+            </symbol>
+            <symbol id="category-homepage" viewBox="0 0 24 24">
+                <rect x="2" y="4" width="20" height="16" rx="2.5"/>
+                <path d="M2 9h20M9 9v11"/>
+            </symbol>
+            <symbol id="category-ai-video" viewBox="0 0 24 24">
+                <path d="M4 4v16l13-8Z" fill="currentColor"/>
+                <path d="M19 2v6m-3-3h6"/>
             </symbol>
             <symbol id="globe" viewBox="0 0 100 100">
                 <g stroke="currentColor" stroke-width="3.5" fill="none" transform="rotate(-24 50 50)">
@@ -96,11 +119,13 @@
             </section>
 
             <div class="kineticBand" aria-hidden="true">
-                <div class="kineticTrack">
-                    <span>Frontend</span><svg><use href="#burst"/></svg>
-                    <span>UI/UX Design</span><svg><use href="#star"/></svg>
-                    <span>Web Publishing</span><svg><use href="#burst"/></svg>
-                    <span>Responsive Web</span><svg><use href="#star"/></svg>
+                <div class="kineticRail">
+                    <div class="kineticTrack">
+                        <span>Frontend</span><svg><use href="#burst"/></svg>
+                        <span>UI/UX Design</span><svg><use href="#star"/></svg>
+                        <span>Web Publishing</span><svg><use href="#burst"/></svg>
+                        <span>Responsive Web</span><svg><use href="#star"/></svg>
+                    </div>
                 </div>
             </div>
 
@@ -238,11 +263,11 @@
             </div>
         </main>
 
-        <div class="imgPopUpWindow" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalTitle">
+        <div class="imgPopUpWindow" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalTitle" aria-describedby="modalCategory">
             <div class="modal" role="document">
                 <div class="modalHeader">
                     <div class="modalHeading">
-                        <span id="modalCategory">Selected work</span>
+                        <span id="modalCategory" class="project-categories" lang="en"></span>
                         <h2 id="modalTitle">Project View</h2>
                     </div>
 
@@ -281,9 +306,9 @@
             </div>
         </footer>
 
-        <script src="js/portfolio-data.js?v=20261215-6"></script>
-        <script src="js/common.js?v=20261215-4"></script>
+        <script src="js/portfolio-data.js?v=20261215-11"></script>
+        <script src="js/common.js?v=20261215-9"></script>
 
-        <script src="js/motion.js?v=20261215-7"></script>
+        <script src="js/motion.js?v=20261215-8"></script>
     </body>
 </html>

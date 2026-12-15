@@ -5,13 +5,18 @@
     const title = document.querySelector(".titleReplay");
     const film = document.getElementById("heroFilm");
     const band = document.querySelector(".kineticBand");
-    const track = band.querySelector(".kineticTrack");
+    const rail = band.querySelector(".kineticRail");
+    const track = rail.querySelector(".kineticTrack");
 
-    // Each track travels its own width. Keep enough exact copies for wide screens.
+    // One animation moves all copies by one repeat, even after a resize or font swap.
     function fillBand() {
-        const count = Math.ceil(band.clientWidth / Math.max(1, track.offsetWidth)) + 1;
-        while (band.childElementCount < count) band.append(track.cloneNode(true));
-        while (band.childElementCount > count) band.lastElementChild.remove();
+        const width = track.getBoundingClientRect().width;
+        if (!width) return;
+        const count = Math.ceil(band.getBoundingClientRect().width / width) + 1;
+        if (rail.childElementCount === count) return;
+        while (rail.childElementCount < count) rail.append(track.cloneNode(true));
+        while (rail.childElementCount > count) rail.lastElementChild.remove();
+        rail.style.setProperty("--copies", count);
     }
     const sizes = new ResizeObserver(fillBand);
     sizes.observe(track);

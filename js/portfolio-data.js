@@ -17,10 +17,41 @@
 // AI 영상 제작 작품은 카테고리와 전체 작업에서 함께 보여줍니다.
 window.portfolioData = [
     {
+        id: "ai-blue-moment-jeju",
+        category: "ai-video",
+        videoType: "광고 영상",
+        title: "릴스 광고영상",
+        overview: "제주 월령해변에 해가 지는 시간, 바닷가에서 바라본 블루모먼트와 객실 안에서 바라본 바다를 담은 인스타그램 릴스입니다.",
+        role: ["Higgsfield로 영상 생성", "CapCut으로 직접 컷 편집"],
+        skills: ["Higgsfield", "CapCut"],
+        features: ["18초 분량의 세로형 광고 영상", "해안 전경부터 노을이 비치는 객실, 간판에 불이 켜지는 장면까지 이어지는 구성"],
+        process: "해변에서 객실 안으로 시선을 옮긴 뒤, 해가 지면 다시 건물 밖으로 돌아오도록 컷을 연결했습니다. 마지막에는 바닷가 전경 위에 블루모먼트 로고를 보여줬습니다.",
+        thumbnail: "./img/ai-video/blue-moment-jeju.webp",
+        videoOrientation: "portrait",
+        video: "./video/ai-video/blue-moment-jeju.mp4",
+        watchPlatform: "Instagram",
+        watchUrl: "https://www.instagram.com/reel/Deb96mGBqTY/"
+    },
+    {
+        id: "ai-blue-moment-smooth",
+        category: "ai-video",
+        videoType: "광고 영상",
+        title: "클립 뮤직비디오",
+        overview: "객실 창 너머로 펼쳐지는 제주 바다와 노을을 소개하는 블루모먼트의 네이버 클립 광고입니다.",
+        role: ["Suno로 배경음악 제작", "CapCut으로 직접 컷 편집"],
+        skills: ["Suno", "CapCut"],
+        features: ["광고를 위해 직접 만든 배경음악", "배경음악과 영상 컷을 결합한 네이버 클립"],
+        process: "Suno에서 만든 음악을 CapCut으로 가져와 영상에 입히고, 장면마다 시작과 끝을 정해 컷을 이어 붙였습니다.",
+        thumbnail: "./img/ai-video/blue-moment-smooth.webp",
+        alt: "조명이 켜진 블루모먼트 객실의 창을 통해 바라본 바다와 노을",
+        watchPlatform: "네이버 클립",
+        watchUrl: "https://naver.me/FAAi9siI"
+    },
+    {
         id: "ai-lion-excavator",
         category: "ai-video",
-        title: "두비두 · 사자 vs 굴착기",
-        description: "두비두 · 사자 vs 굴착기",
+        videoType: "키즈 애니메이션",
+        title: "사자 vs 굴착기",
         overview: "사자와 굴착기의 대결을 담은 어린이용 AI 애니메이션입니다.",
         role: ["대결 구도와 장면 기획", "생성한 영상 컷을 선별하고 편집"],
         skills: ["AI 이미지 생성", "AI 영상 생성", "영상 편집"],
@@ -30,23 +61,10 @@ window.portfolioData = [
         video: "./video/ai-video/lion-excavator.mp4"
     },
     {
-        id: "ai-library-unknown-wife",
-        category: "ai-video",
-        title: "서재의 시간 · 죽은 남편의 사진에, 모르는 아내가 있었다",
-        description: "서재의 시간 · 죽은 남편의 사진에, 모르는 아내가 있었다",
-        overview: "오래된 사진에서 낯선 여자의 흔적을 발견한 클라라의 이야기를 담은 수면용 추리 오디오북입니다.",
-        role: ["이야기 기획과 낭독 원고 구성", "AI 낭독과 장면 이미지 제작", "자막과 영상 편집"],
-        skills: ["ElevenLabs", "AI 이미지 생성", "오디오·영상 편집"],
-        features: ["약 61분 분량의 오디오북", "2026년 11월 27일 유튜브 채널 공개 기준 최다 조회 영상 · 약 2만 회"],
-        process: "사진, 숄, 봉투 같은 단서가 차례로 드러나도록 원고를 구성하고, 낭독 흐름에 맞춰 장면과 자막을 배치했습니다.",
-        thumbnail: "./img/ai-video/library-unknown-wife.jpg",
-        watchUrl: "https://www.youtube.com/watch?v=6e4ondwiGbI"
-    },
-    {
         id: "ai-sesangmansa-nurse",
         category: "ai-video",
-        title: "세상만사 쇼츠 · 남자간호사",
-        description: "세상만사 쇼츠 · 남자간호사",
+        videoType: "웹툰 쇼츠",
+        title: "남자간호사",
         overview: "사연을 웹툰 이미지와 음성으로 풀어낸 세로형 쇼츠입니다.",
         role: ["원문을 바탕으로 대본 구성", "AI 음성·웹툰 이미지 제작", "컷과 자막 편집"],
         skills: ["ElevenLabs", "AI 이미지 생성", "세로 영상 편집"],
@@ -57,10 +75,40 @@ window.portfolioData = [
         video: "./video/ai-video/sesangmansa-nurse.mp4"
     },
     {
+        id: "ai-bread-errand",
+        category: "ai-video",
+        videoType: "웹툰 쇼츠",
+        title: "아들한테 빵 심부름을 시켰는데",
+        overview: "소금빵 열 개를 예약했는데 아들이 건넨 봉투에는 일곱 개뿐이었습니다. 다음 주문 때 빵집 사장님이 전화를 걸어 오면서 사라진 세 개의 행방이 드러납니다.",
+        role: ["사연을 쇼츠 대본으로 각색", "AI 음성·웹툰 이미지 제작", "세로 영상과 자막 편집"],
+        skills: ["ElevenLabs", "AI 이미지 생성", "세로 영상 편집"],
+        features: ["웹툰 이미지 16장으로 구성한 세로 영상", "소금빵 모양을 살린 한 줄 자막"],
+        process: "봉투에 빵이 세 개 모자란 장면을 먼저 보여주고, 빵집에서 무슨 일이 있었는지는 사장님의 답변과 함께 공개하도록 편집했습니다.",
+        thumbnail: "./img/ai-video/bread-errand.webp",
+        videoOrientation: "portrait",
+        video: "./video/ai-video/bread-errand.mp4",
+        watchUrl: "https://www.youtube.com/shorts/JrnG326-V5k"
+    },
+    {
+        id: "ai-market-prank",
+        category: "ai-video",
+        videoType: "웹툰 쇼츠",
+        title: "여친이 당근하길래 장난쳐봄",
+        overview: "여자친구가 당근에 올린 물건을 본 남자친구가 낯선 구매자인 척 가격 흥정을 시작합니다.",
+        role: ["채팅 대화를 쇼츠 대본으로 구성", "AI 음성·웹툰 이미지 제작", "세로 영상과 자막 편집"],
+        skills: ["ElevenLabs", "AI 이미지 생성", "세로 영상 편집"],
+        features: ["서로 다른 두 목소리로 주고받는 대화", "두 사람의 반응을 번갈아 보여주는 웹툰 장면 18컷"],
+        process: "남자친구는 파란 소파에, 여자친구는 분홍 방석 옆에 배치했습니다. 메시지가 오갈 때마다 화면을 전환해 장난을 치는 쪽과 받는 쪽의 표정 차이를 살렸습니다.",
+        thumbnail: "./img/ai-video/market-prank.webp",
+        videoOrientation: "portrait",
+        video: "./video/ai-video/market-prank.mp4",
+        watchUrl: "https://www.youtube.com/shorts/H3R4WRIN_WA"
+    },
+    {
         id: "ai-potato-morning",
         category: "ai-video",
+        videoType: "클레이풍 애니메이션",
         title: "포테토의 아침",
-        description: "포테토의 아침",
         overview: "감자 캐릭터 포테토의 아침을 담은 클레이 스톱모션풍 AI 애니메이션입니다.",
         role: ["포테토 캐릭터와 표정 기획", "장면 생성 및 영상 편집"],
         skills: ["캐릭터 시트", "AI 이미지 생성", "AI 영상 생성"],
@@ -72,8 +120,8 @@ window.portfolioData = [
     {
         id: "ai-flying-lizard",
         category: "ai-video",
+        videoType: "어린이 동요",
         title: "뿡! 날아라 도마뱀",
-        description: "뿡! 날아라 도마뱀 · 어린이 동요",
         overview: "도마뱀 캐릭터의 움직임을 노래에 맞춰 구성한 어린이 동요 영상입니다.",
         role: ["Suno로 동요 음원 직접 제작", "캐릭터와 장면 기획", "AI 영상 컷 생성 및 편집"],
         skills: ["Suno", "Higgsfield", "AI 이미지·영상 생성", "음악 싱크 편집"],
@@ -1098,7 +1146,8 @@ window.portfolioData.splice(1, 0, {
 // Compressed previews are for the gallery only. Keep original images for project details.
 const previewIds = new Set([3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17,
     19, 20, 21, 22, 23, 24, 25, 26, 27, 30, 32, 33, 34, 35, 36, 37, 38, 39, 40,
-    41, 42, 43, 44, 45, 46, 47, 48, "ai-library-unknown-wife", "ai-sesangmansa-nurse"]);
+    41, 42, 43, 44, 45, 46, 47, 48,
+    "ai-sesangmansa-nurse", "ai-bread-errand", "ai-market-prank", "ai-blue-moment-jeju"]);
 for (const item of window.portfolioData) {
     if (previewIds.has(item.id)) item.preview = "./img/thumbs/" + item.id + ".webp";
 }
